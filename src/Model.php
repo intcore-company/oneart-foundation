@@ -2,6 +2,7 @@
 
 namespace MarkRady\OneARTFoundation;
 
+use Str;
 use Eloquent;
 
 /**
