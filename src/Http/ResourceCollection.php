@@ -9,7 +9,19 @@ use Illuminate\Http\Resources\Json\ResourceCollection as Collection;
  */
 class ResourceCollection extends Collection
 {
-    public $data_holder =  'data';
+    public $dataHolder =  'data';
+
+    public $isPaginated = false;
+
+    public $dataSource ;
+
+    public function __construct($resource)
+    {
+        $this->dataSource = $resource;
+        $resource = $resource->getCollection();
+        parent::__construct($resource);
+    }
+
     /**
      * Transform the resource collection into an array.
      *
@@ -19,7 +31,7 @@ class ResourceCollection extends Collection
     public function toArray($request)
     {
         $data = [];
-        $data[$this->data_holder] = $this->collection;
+        $data[$this->dataHolder] = $this->collection;
         if ($this->isPaginated)
             $data['pagination'] = $this->pagination();
         
@@ -29,11 +41,11 @@ class ResourceCollection extends Collection
     public function pagination()
     {
         return [
-            'total' => $this->total(),
-            'count' => $this->count(),
-            'per_page' => $this->perPage(),
-            'current_page' => $this->currentPage(),
-            'total_pages' => $this->lastPage()
+            'total' => $this->dataSource->total(),
+            'count' => $this->dataSource->count(),
+            'per_page' => $this->dataSource->perPage(),
+            'current_page' => $this->dataSource->currentPage(),
+            'total_pages' => $this->dataSource->lastPage()
         ];
     }
 }

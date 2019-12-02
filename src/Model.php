@@ -2,9 +2,8 @@
 
 namespace MarkRady\OneARTFoundation;
 
-use Str;
 use Eloquent;
-
+use Str;
 /**
  * Base Model.
  */
