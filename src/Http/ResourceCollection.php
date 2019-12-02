@@ -18,7 +18,8 @@ class ResourceCollection extends Collection
     public function __construct($resource)
     {
         $this->dataSource = $resource;
-        $resource = $resource->getCollection();
+        if ($this->isPaginated)
+            $resource = $resource->getCollection();
         parent::__construct($resource);
     }
 
