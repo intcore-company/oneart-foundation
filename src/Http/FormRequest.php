@@ -1,6 +1,6 @@
 <?php
 
-namespace MarkRady\OneARTFoundation\Http;
+namespace INTCore\OneARTFoundation\Http;
 
 use Illuminate\Foundation\Http\FormRequest as Request;
 use \Illuminate\Validation\ValidationException;

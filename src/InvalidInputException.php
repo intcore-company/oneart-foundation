@@ -1,6 +1,6 @@
 <?php
 
-namespace MarkRady\OneARTFoundation;
+namespace INTCore\OneARTFoundation;
 
 use Exception;
 use Illuminate\Validation\Validator as IlluminateValidator;

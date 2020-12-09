@@ -1,8 +1,8 @@
 <?php
 
-namespace MarkRady\OneARTFoundation\Http;
+namespace INTCore\OneARTFoundation\Http;
 
-use MarkRady\OneARTFoundation\ServesFeaturesTrait;
+use INTCore\OneARTFoundation\ServesFeaturesTrait;
 use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 

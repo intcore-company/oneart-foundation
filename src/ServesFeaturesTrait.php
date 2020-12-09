@@ -1,6 +1,6 @@
 <?php
 
-namespace MarkRady\OneARTFoundation;
+namespace INTCore\OneARTFoundation;
 
 use Illuminate\Support\Collection;
 use Illuminate\Foundation\Bus\DispatchesJobs;

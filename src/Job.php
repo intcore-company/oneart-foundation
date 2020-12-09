@@ -1,6 +1,6 @@
 <?php
 
-namespace MarkRady\OneARTFoundation;
+namespace INTCore\OneARTFoundation;
 
 /**
  * An abstract Job to be extended by every job.
