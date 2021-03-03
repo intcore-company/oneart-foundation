@@ -1,12 +1,12 @@
 {
-    "name": "markrady/oneart-foundation",
+    "name": "intcore-company/oneart-foundation",
     "description": "The Command Line Interface for the OneART Architecture",
     "type": "library",
     "license": "MIT",
     "authors": [
         {
             "name": "Mark Rady",
-            "email": "me@markrady.com"
+            "email": "mark@intcore.net"
         }
     ],
     "require": {
