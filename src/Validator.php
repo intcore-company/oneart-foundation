@@ -1,6 +1,6 @@
 <?php
 
-namespace MarkRady\OneARTFoundation;
+namespace INTCore\OneARTFoundation;
 
 /**
  * Base Validator class, to be extended by specific validators.
@@ -28,7 +28,7 @@ class Validator
      *
      * @return bool
      *
-     * @throws \MarkRady\OneARTFoundation\InvalidInputException
+     * @throws \INTCore\OneARTFoundation\InvalidInputException
      */
     public function validate(array $input, array $rules = [], array $messages = [])
     {

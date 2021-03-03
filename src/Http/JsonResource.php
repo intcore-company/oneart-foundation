@@ -1,6 +1,7 @@
 <?php
 
-namespace MarkRady\OneARTFoundation\Http;
+namespace INTCore\OneARTFoundation\Http;
+
 use Illuminate\Http\Resources\Json\JsonResource as Json;
 
 

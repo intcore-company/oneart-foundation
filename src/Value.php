@@ -1,6 +1,6 @@
 <?php
 
-namespace MarkRady\OneARTFoundation;
+namespace INTCore\OneARTFoundation;
 
 /**
  * An abstract representation of a model's value.
@@ -34,7 +34,7 @@ class Value
      */
     public function validation(array $input, array $rules, array $messages = [], array $customAttributes = [])
     {
-        return app(\MarkRady\OneARTFoundation\Validation::class)->make($input, $rules, $messages, $customAttributes);
+        return app(\INTCore\OneARTFoundation\Validation::class)->make($input, $rules, $messages, $customAttributes);
     }
 
     /**

@@ -1,6 +1,6 @@
 <?php
 
-namespace MarkRady\OneARTFoundation\Providers;
+namespace INTCore\OneARTFoundation\Providers;
 
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as BaseServiceProvider;
 use Illuminate\Routing\Router;
