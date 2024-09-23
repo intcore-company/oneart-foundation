@@ -31,7 +31,7 @@ trait JobDispatcherTrait
                 $job = $this->marshal($job, new Collection(), $arguments);
             }
 
-            $result = $this->dispatch($job, $arguments);
+            $result = $this->dispatchSync($job, $arguments);
         }
 
         return $result;
