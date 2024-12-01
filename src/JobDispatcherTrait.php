@@ -25,13 +25,13 @@ trait JobDispatcherTrait
     public function run($job, $arguments = [], $extra = [])
     {
         if ($arguments instanceof Request) {
-            $result = $this->dispatch($this->marshal($job, $arguments, $extra));
+            $result = $this->dispatchSync($this->marshal($job, $arguments, $extra));
         } else {
             if (!is_object($job)) {
                 $job = $this->marshal($job, new Collection(), $arguments);
             }
 
-            $result = $this->dispatch($job, $arguments);
+            $result = $this->dispatchSync($job, $arguments);
         }
 
         return $result;
@@ -53,6 +53,6 @@ trait JobDispatcherTrait
         $jobInstance = $reflection->newInstanceArgs($arguments);
         $jobInstance->onQueue((string) $queue);
 
-        return $this->dispatch($jobInstance);
+        return $this->dispatchSync($jobInstance);
     }
 }
