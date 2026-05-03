@@ -5,8 +5,7 @@ namespace INTCore\OneARTFoundation;
 use ReflectionClass;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
-use App\Domains\Queue\DefaultQueue;
-use Illuminate\Foundation\Bus\DispatchesJobs;
+use INTCore\OneARTFoundation\Support\JobRunner;
 
 trait JobDispatcherTrait
 {
@@ -25,16 +24,14 @@ trait JobDispatcherTrait
     public function run($job, $arguments = [], $extra = [])
     {
         if ($arguments instanceof Request) {
-            $result = $this->dispatch($this->marshal($job, $arguments, $extra));
+            $job = $this->marshal($job, $arguments, $extra);
         } else {
             if (!is_object($job)) {
                 $job = $this->marshal($job, new Collection(), $arguments);
             }
-
-            $result = $this->dispatch($job, $arguments);
         }
 
-        return $result;
+        return app(JobRunner::class)->run($job);
     }
 
     /**
@@ -53,6 +50,6 @@ trait JobDispatcherTrait
         $jobInstance = $reflection->newInstanceArgs($arguments);
         $jobInstance->onQueue((string) $queue);
 
-        return $this->dispatch($jobInstance);
+        return dispatch($jobInstance);
     }
 }

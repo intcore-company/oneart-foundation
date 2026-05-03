@@ -3,12 +3,11 @@
 namespace INTCore\OneARTFoundation;
 
 use Illuminate\Support\Collection;
-use Illuminate\Foundation\Bus\DispatchesJobs;
+use INTCore\OneARTFoundation\Support\JobRunner;
 
 trait ServesFeaturesTrait
 {
     use MarshalTrait;
-    use DispatchesJobs;
 
     /**
      * Serve the given feature with the given arguments.
@@ -18,8 +17,15 @@ trait ServesFeaturesTrait
      *
      * @return mixed
      */
+
     public function serve($feature, $arguments = [])
     {
-        return $this->dispatch($this->marshal($feature, new Collection(), $arguments));
+        $featureInstance = $this->marshal(
+            $feature,
+            new Collection(),
+            $arguments
+        );
+
+        return app(JobRunner::class)->run($featureInstance);
     }
 }
